@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis canciones para ti 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212;
+    color: white;
+  }
+
+  h1 {
+    padding: 20px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 20px 40px 20px;
+  }
+
+  .song {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .song:hover {
+    transform: scale(1.02);
+  }
+
+  .cover {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    background-color: #444;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .info {
+    flex: 1;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .artist {
+    font-size: 13px;
+    color: #b3b3b3;
+  }
+
+  /* Pantalla de letra */
+  .lyrics-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #121212;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    display: none;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .lyrics-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .lyrics-cover {
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+    background-color: #444;
+    overflow: hidden;
+  }
+
+  .lyrics-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .lyrics-info {
+    flex: 1;
+  }
+
+  .lyrics-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .lyrics-artist {
+    font-size: 13px;
+    color: #b3b3b3;
+  }
+
+  .lyrics-text {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-y: auto;
+    flex: 1;
+    white-space: pre-wrap;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>When I sing these songs I do it with all my heart and lungs because when I listen to them the only thing that appears in my mind is you 🪼🪐 </h1>
+
+<div class="song-list" id="songList">
+  <!-- Canciones se generan aquí con JS -->
+</div>
+
+<div class="lyrics-screen" id="lyricsScreen">
+  <div class="lyrics-header">
+    <div class="lyrics-cover" id="lyricsCover"></div>
+    <div class="lyrics-info">
+      <div class="lyrics-title" id="lyricsTitle"></div>
+      <div class="lyrics-artist" id="lyricsArtist"></div>
+    </div>
+    <button class="close-btn" onclick="closeLyrics()">✖</button>
+  </div>
+  <div class="lyrics-text" id="lyricsText"></div>
+</div>
+
+<script>
+  const songs = [
+    { 
+      title: "M.A.I", 
+      artist: "Milo J", 
+      cover: "https://i.imgur.com/Atf8eJy.jpeg", 
+      lyrics: "~estaba vivo pero con vos comence a vivir fuiste una bendicion me queda agradecer sos ese cuento del que no quiero saber final ese cometa que tuve suerte de presenciar si algun dia de estos se hace gris tu cielo lo pintare mirando un rio las lagrimas y el frio te hicieron hielo y yo dare la piel para servir de abrigo~" 
+    },
+    { 
+      title: "Carencias de cordura", 
+      artist: "Milo J", 
+      cover: "https://i.imgur.com/Atf8eJy.jpeg", 
+      lyrics: "Nose que quien mas conoce lo que me pasa al ver tu caminar talvez el tiempo sepa que siento cuando me hablas... y me contas tu dia... mi alma me pidio que te ame cuando oia tu voz una vez mas" 
+    },
+    { 
+      title: "Morocha", 
+      artist: "Milo J", 
+      cover: "https://i.imgur.com/Atf8eJy.jpeg", 
+      lyrics: "nena si quieres vamonos ahora no dejemos que pasen las horas solo dame una oportunidad y talvez mañana no estes tan sola...por fuera son linda que que por dentro no hay otra como vos ni pensandolo dos veces te deseo lo mejor y por eso te quiero pa mi los dias los años y los meses "
+    },
+    { 
+      title: "Una bala", 
+      artist: "Milo J", 
+      cover: "https://i.imgur.com/Atf8eJy.jpeg", 
+      lyrics: "si extrañarte fuera un arte haria un cuadro con tu cara que valdria 1 millon quiero verte y no sañarte pero es culpa mia no darme ese lujo " 
+    },
+    { 
+      title: "OJALÁ", 
+      artist: "Milo J", 
+      cover: "https://i.imgur.com/yzdlqLd.jpeg", 
+      lyrics: "me gustan los aviones me gustas, me gusta viajar me gustas tú, me gusta la mañana me gustas tú, me gusta el viento me gustas tú, me gusta soñar me gustas tú, me gusta el mar me gustas tú" 
+    },
+    { 
+      title: "Tus vueltas", 
+      artist: "Milo J", 
+      cover: "https://i.imgur.com/Atf8eJy.jpeg", 
+      lyrics: "Aquí irá la letra completa de Tus vueltas." 
+    },
+    { 
+      title: "RARA VEZ", 
+      artist: "Milo J", 
+      cover: "https://i.imgur.com/vNuSCMa.jpeg", 
+      lyrics: "sos lo que me da paz lo que andaba buscando esa felicidad que hace que ande sonriendo quiero que seas feliz mejor si es al lado de mi, love incondicional " 
+    },
+    { 
+      title: "Bien o mal", 
+      artist: "Trueno", 
+      cover: "https://i.imgur.com/IEs9AEU.jpeg", 
+      lyrics: "Mamii si el mundo se te cae creo que sabes a donde ir...Una S y una B in your mind" 
+    },
+    { 
+      title: "her", 
+      artist: "JVKE", 
+      cover: "https://i.imgur.com/LLNzN4Y.jpeg", 
+      lyrics: "Til I found her I found her Without her I'm a mess There was nothing about that love that made sense I was stressed'Til I found her And without her I'm a mess There was nothing about that love that made sense I was stressed'Til I found her" 
+    },
+  ];
+
+  const songListEl = document.getElementById('songList');
+  const lyricsScreen = document.getElementById('lyricsScreen');
+  const lyricsCover = document.getElementById('lyricsCover');
+  const lyricsTitle = document.getElementById('lyricsTitle');
+  const lyricsArtist = document.getElementById('lyricsArtist');
+  const lyricsText = document.getElementById('lyricsText');
+
+  // Generar lista de canciones
+  songs.forEach((song, index) => {
+    const songEl = document.createElement('div');
+    songEl.className = 'song';
+    songEl.onclick = () => openLyrics(index);
+
+    const coverEl = document.createElement('div');
+    coverEl.className = 'cover';
+    if (song.cover) {
+      const img = document.createElement('img');
+      img.src = song.cover;
+      img.alt = `${song.title} cover`;
+      img.onerror = () => {
+        console.error(`Error loading image for ${song.title}: ${song.cover}`);
+        img.src = 'https://via.placeholder.com/100x100?text=No+Image';
+      };
+      coverEl.appendChild(img);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '100%';
+      placeholder.style.height = '100%';
+      placeholder.style.backgroundColor = '#444';
+      placeholder.textContent = 'No Image';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.fontSize = '12px';
+      placeholder.style.textAlign = 'center';
+      coverEl.appendChild(placeholder);
+    }
+
+    const infoEl = document.createElement('div');
+    infoEl.className = 'info';
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'title';
+    titleEl.textContent = song.title;
+
+    const artistEl = document.createElement('div');
+    artistEl.className = 'artist';
+    artistEl.textContent = song.artist;
+
+    infoEl.appendChild(titleEl);
+    infoEl.appendChild(artistEl);
+
+    songEl.appendChild(coverEl);
+    songEl.appendChild(infoEl);
+
+    songListEl.appendChild(songEl);
+  });
+
+  function openLyrics(index) {
+    const song = songs[index];
+    lyricsTitle.textContent = song.title;
+    lyricsArtist.textContent = song.artist;
+
+    // Portada
+    lyricsCover.innerHTML = '';
+    if (song.cover) {
+      const img = document.createElement('img');
+      img.src = song.cover;
+      img.alt = `${song.title} cover`;
+      img.onerror = () => {
+        console.error(`Error loading image for ${song.title}: ${song.cover}`);
+        img.src = 'https://via.placeholder.com/80x80?text=No+Image';
+      };
+      lyricsCover.appendChild(img);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '100%';
+      placeholder.style.height = '100%';
+      placeholder.style.backgroundColor = '#444';
+      placeholder.textContent = 'No Image';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.fontSize = '10px';
+      placeholder.style.textAlign = 'center';
+      lyricsCover.appendChild(placeholder);
+    }
+
+    // Letra
+    lyricsText.textContent = song.lyrics || "Aquí irá la letra completa de la canción.";
+
+    lyricsScreen.style.display = 'flex';
+  }
+
+  function closeLyrics() {
+    lyricsScreen.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
